@@ -1,0 +1,208 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top, rgba(205, 163, 73, 0.2), transparent 28%),
+    linear-gradient(180deg, #050505 0%, #0b0b0b 45%, #141414 100%);
+  color: #faf7ef;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+select,
+option,
+optgroup {
+  color: #f8f5ee;
+  background-color: #1b1b1b;
+}
+
+select {
+  appearance: none;
+  background-image:
+    linear-gradient(45deg, transparent 50%, rgba(248, 245, 238, 0.78) 50%),
+    linear-gradient(135deg, rgba(248, 245, 238, 0.78) 50%, transparent 50%);
+  background-position:
+    calc(100% - 18px) calc(50% - 2px),
+    calc(100% - 12px) calc(50% - 2px);
+  background-size: 6px 6px, 6px 6px;
+  background-repeat: no-repeat;
+  padding-right: 2.75rem;
+}
+
+select:focus,
+input[type="range"]:focus,
+button:focus-visible {
+  outline: 2px solid rgba(246, 223, 155, 0.5);
+  outline-offset: 2px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.glass-panel {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.03));
+  border: 1px solid rgba(246, 223, 155, 0.18);
+  backdrop-filter: blur(16px);
+}
+
+.gold-button {
+  background: linear-gradient(135deg, #f7dfa0 0%, #b9872f 100%);
+  color: #121212;
+  box-shadow: 0 10px 30px rgba(205, 163, 73, 0.22);
+}
+
+.gold-button:hover {
+  filter: brightness(1.03);
+}
+
+.subtle-grid {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 34px 34px;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.simulation-stage {
+  position: relative;
+  overflow: hidden;
+  border-radius: 2rem;
+  background:
+    radial-gradient(circle at top, rgba(246, 223, 155, 0.16), transparent 30%),
+    radial-gradient(circle at bottom, rgba(94, 166, 255, 0.1), transparent 35%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    inset 0 -30px 80px rgba(0, 0, 0, 0.24),
+    0 24px 60px rgba(0, 0, 0, 0.32);
+  transform-style: preserve-3d;
+}
+
+.remix-canvas {
+  position: relative;
+  overflow: hidden;
+}
+
+.remix-canvas::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(120deg, rgba(143, 211, 255, 0.06), transparent 34%),
+    radial-gradient(circle at top right, rgba(246, 223, 155, 0.1), transparent 22%);
+  pointer-events: none;
+}
+
+.simulation-floor {
+  position: absolute;
+  inset-inline: 8%;
+  bottom: 1.25rem;
+  height: 2.75rem;
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(246, 223, 155, 0.18), rgba(246, 223, 155, 0) 70%);
+  filter: blur(10px);
+}
+
+.depth-panel {
+  position: relative;
+  border: 1px solid rgba(246, 223, 155, 0.18);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.03));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 18px 40px rgba(0, 0, 0, 0.28);
+  transform-style: preserve-3d;
+}
+
+.depth-glow {
+  position: absolute;
+  inset: auto 12% 8%;
+  height: 22%;
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(246, 223, 155, 0.26), rgba(246, 223, 155, 0) 72%);
+  filter: blur(14px);
+  pointer-events: none;
+}
+
+.shine-sweep::after {
+  content: "";
+  position: absolute;
+  inset: -30% auto -30% -60%;
+  width: 40%;
+  transform: rotate(18deg);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0));
+  animation: sweep-shine 4.8s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes sweep-shine {
+  0% {
+    left: -60%;
+  }
+  100% {
+    left: 135%;
+  }
+}
+
+@keyframes slow-spin {
+  0% {
+    transform: rotateX(58deg) rotateZ(0deg);
+  }
+  100% {
+    transform: rotateX(58deg) rotateZ(360deg);
+  }
+}
+
+@keyframes hover-float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.orbital-ring {
+  animation: slow-spin 14s linear infinite;
+  transform-origin: center;
+}
+
+.hover-float {
+  animation: hover-float 3.2s ease-in-out infinite;
+}
+
+@keyframes float {
+  0% {
+    transform: translateY(0);
+    opacity: 0.2;
+  }
+  100% {
+    transform: translateY(-90px);
+    opacity: 0;
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(0.92);
+    opacity: 0.55;
+  }
+  50% {
+    transform: scale(1.12);
+    opacity: 1;
+  }
+}
