@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { TossTestPaymentCard } from "@/components/payments/TossTestPaymentCard";
 import { LearningSnapshotCard } from "@/components/home/LearningSnapshotCard";
 import { Header } from "@/components/layout/Header";
 import { getDisplayExperiment, getDisplayGradeLabel } from "@/lib/experiment-display";
@@ -106,6 +107,10 @@ export default function HomePage() {
             </div>
           </div>
         </div>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-4 pb-4 sm:px-6 lg:px-8">
+        <TossTestPaymentCard />
       </section>
 
       <section id="quick-start" className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">

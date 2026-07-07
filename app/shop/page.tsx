@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { Header } from "@/components/layout/Header";
+import { TossTestPaymentCard } from "@/components/payments/TossTestPaymentCard";
 import { buyShopItem, equipShopItem, getPlayerProgress } from "@/lib/player-progress";
 import { shopItems } from "@/lib/shop-items";
 import { ItemCategory } from "@/types/player";
@@ -37,6 +38,8 @@ export default function ShopPage() {
     <main className="min-h-screen">
       <Header />
       <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+        <TossTestPaymentCard />
+
         <div className="mb-10">
           <p className="text-sm uppercase tracking-[0.35em] text-goldsoft/70">Science Shop</p>
           <h1 className="mt-2 text-4xl font-semibold text-white">상점</h1>

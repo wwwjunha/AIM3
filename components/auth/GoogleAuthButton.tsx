@@ -11,17 +11,17 @@ type AuthUser = {
 export function GoogleAuthButton() {
   const supabaseReady = hasSupabaseConfig();
   const [user, setUser] = useState<AuthUser | null>(null);
-  const [isLoading, setIsLoading] = useState(true);
+  const [isLoading, setIsLoading] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
 
   useEffect(() => {
     if (!supabaseReady) {
-      setIsLoading(false);
       return;
     }
 
     const supabase = createClient();
+    setIsLoading(true);
 
     const loadUser = async () => {
       const {
@@ -91,14 +91,6 @@ export function GoogleAuthButton() {
     setIsSubmitting(false);
   };
 
-  if (isLoading) {
-    return (
-      <div className="rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm font-semibold text-white/70">
-        로그인 확인 중
-      </div>
-    );
-  }
-
   if (!supabaseReady) {
     return (
       <div className="rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm font-semibold text-white/70">
@@ -130,7 +122,7 @@ export function GoogleAuthButton() {
           disabled={isSubmitting}
           className="gold-button rounded-full px-4 py-2 text-sm font-bold disabled:cursor-not-allowed disabled:opacity-60"
         >
-          Google 로그인
+          {isLoading ? "로그인 확인 중" : "Google 로그인"}
         </button>
       )}
 
